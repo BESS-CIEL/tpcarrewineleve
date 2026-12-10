@@ -18,6 +18,8 @@ ref class CCarre
 			int sx;
 			int sy;
 			Color color;
+			int dx;
+			int dy;
 		
 		public :
 			CCarre()
@@ -26,6 +28,8 @@ ref class CCarre
 				sy = 10;
 				cote = 20;
 				color = Color::Red;
+				dx = 1;
+				dy = 1;
 			}
 
 			/// <summary>
@@ -122,6 +126,18 @@ ref class CCarre
 			{
 				Graphics ^g = form->CreateGraphics();
 				g->FillRectangle(gcnew SolidBrush(form->BackColor), sx, sy, cote, cote);
+			}
+
+			/// <summary>
+			/// Anime le carré
+			/// </summary>
+			/// <param name="form">pointeur sur la fenêtre dans laquelle on dessine.</param>
+			void Animer(System::Windows::Forms::Form ^form) 
+			{
+				Effacer(form);
+				Deplacer(0, 2);
+				Dessiner(form);
+
 			}
 				
 	};
