@@ -110,10 +110,8 @@ namespace tpcarrewineleve {
 		/// Appelé périodiquement pour redessiner les carrés dans la fenetre
 		/// </summary>
 	private: System::Void timer1_Tick(System::Object^  sender, System::EventArgs^  e) {
-				pcarre1->Animer(this);
+				pcarre1->Animer(this, largeur, hauteur);
 				
-				 
-			 
 			 }
 	};
 }

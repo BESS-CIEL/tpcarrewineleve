@@ -18,8 +18,8 @@ ref class CCarre
 			int sx;
 			int sy;
 			Color color;
-			int dx;
-			int dy;
+			int dx = 0;
+			int dy = 2;
 		
 		public :
 			CCarre()
@@ -132,10 +132,18 @@ ref class CCarre
 			/// Anime le carré
 			/// </summary>
 			/// <param name="form">pointeur sur la fenêtre dans laquelle on dessine.</param>
-			void Animer(System::Windows::Forms::Form ^form) 
+			void Animer(System::Windows::Forms::Form ^form, int largeur, int hauteur) 
 			{
+				
 				Effacer(form);
-				Deplacer(0, 2);
+				if (sx + cote > largeur || sx < 0) {
+					dx = -dx;
+				}
+				if (sy + cote > hauteur || sy < 0) {
+					dy = -dy;
+				}
+				Deplacer(dx, dy);
+
 				Dessiner(form);
 
 			}
