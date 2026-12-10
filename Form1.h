@@ -37,6 +37,15 @@ namespace tpcarrewineleve {
 			pcarre1->Setsx(123);
 			pcarre1->Setsy(45);
 			pcarre1->SetCote(50);
+
+			// instanciation dans le tas managé du carré numéro 2
+			pcarre2 = gcnew CCarre();
+			pcarre2->SetColor(Color::Blue);
+
+			// changement des attributs de pcarre2
+			pcarre2->Setsx(12);
+			pcarre2->Setsy(123);
+			pcarre2->SetCote(50);
 			
 
 
@@ -67,6 +76,10 @@ namespace tpcarrewineleve {
 		/// Le Carré numéro 1.
 		/// </summary>
 		CCarre ^pcarre1;
+		/// <summary>
+		/// Le Carré numéro 2.
+		/// </summary>
+		CCarre^ pcarre2;
 		/// <summary>
 		/// Largeur de la fenêtre
 		/// </summary>
@@ -111,7 +124,7 @@ namespace tpcarrewineleve {
 		/// </summary>
 	private: System::Void timer1_Tick(System::Object^  sender, System::EventArgs^  e) {
 				pcarre1->Animer(this, largeur, hauteur);
-				
+				pcarre2->Animer(this, largeur, hauteur);
 			 }
 	};
 }
